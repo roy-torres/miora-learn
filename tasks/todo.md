@@ -181,3 +181,20 @@ Kept as is by choice: local paths in `claude.md`. (The interviewee's name was fi
 # README and security rule
 - [x] Added `README.md` telling the design process for recruiters and UX directors (interview named by role only; no claims beyond what was done and measured).
 - [x] Added rules 11 and 12 to `claude.md`: run `/security-review` before any code push; recompute the CSP script hash when the inline script changes.
+
+---
+
+# PAUSED (2026-11-25): contract assignment came up
+
+Work is parked on branch `wip/mobile-menu`. Nothing from it is pushed or live. `main` and the live site are unchanged.
+
+## State of the uncommitted work (now committed to the WIP branch)
+- Added a mobile "Menu" (`<details class="menu">`) so nav links aren't lost on screens 860px and narrower. Desktop nav is unchanged. **Not yet browser-tested** at 390px (tap target 48px, menu opens and closes, no overflow, focus order, AA contrast).
+- Removed the nurse practitioner's name from "What your visit includes" (the page now says "a nurse practitioner"). This matches the open question about whether the name can be public.
+- Inline script is unchanged, so the CSP hash does not need recomputing.
+
+## To resume
+- [ ] 1. Test the mobile menu at 390px and 1280px (Playwright or a local server). Check keyboard use, 48px targets, contrast, and that the menu closes after a link is tapped.
+- [ ] 2. If it works, merge `wip/mobile-menu` into `main`. If not, simplify or drop it.
+- [ ] 3. Run `/security-review` before pushing (rule 11), then push and verify live.
+- [ ] 4. Still open from earlier: a real "Get Started" URL; whether a booking page exists; whether the nurse practitioner can be named publicly.
