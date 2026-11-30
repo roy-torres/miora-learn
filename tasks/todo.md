@@ -202,3 +202,74 @@ Work is parked on branch `wip/mobile-menu`. Nothing from it is pushed or live. `
 - [x] 2. If it works, merge `wip/mobile-menu` into `main`. If not, simplify or drop it.
 - [x] 3. Run `/security-review` before pushing (rule 11), then push and verify live.
 - [ ] 4. Still open from earlier: a real "Get Started" URL; whether a booking page exists; whether the nurse practitioner can be named publicly.
+
+---
+
+# Booking calendar for the page (PLAN, awaiting your OK)
+
+Goal: let a visitor pick a preferred day and time for a consultation. Nothing is built yet.
+
+## Constraints found in the code
+- Static GitHub Pages site: no backend, no database. The CSP blocks network calls (`connect-src 'none'`) and forms (`form-action 'none'`), so the calendar **cannot send or save a booking**.
+- Real booking goes through the clinic's phone (`tel:8474489724`, Mon-Fri 8 AM to 5 PM). No booking page is known (step 4 above is still open).
+- The page is an independent concept, not MIORA. It must not look like it books real appointments.
+- Rules: 4px grid, 48px targets, WCAG AA, keyboard and screen-reader use, no new external scripts (any inline script change means recomputing the CSP hash).
+
+## Proposed design (you chose: look like a real booking flow, labeled as a mockup)
+A 4-step booking flow in `#visit`, with a step indicator ("Step 2 of 4") and Back / Continue buttons:
+1. **Visit type:** In person at Life Time Evanston, or Virtual (Illinois). Two large radio cards.
+2. **Date:** month grid (Mon-Fri only; weekends and past days disabled).
+3. **Time:** hourly slots, 8 AM to 4 PM (a one-hour visit ends by 5 PM, matching the clinic hours). Some slots are shown as taken, using a fixed sample pattern so the flow feels real.
+4. **Review:** summary of visit type, date, time and address. The final button is "Confirm (demo)".
+5. **Done screen:** "This was a demo. No appointment was made." plus the real path: "To book, call 847-448-9724". It never says "confirmed" or "booked".
+
+Honesty guardrails (kept even though it looks real):
+- A persistent label on every step: "Design mockup. Not connected to MIORA or Life Time. No appointment is made."
+- No name, email, phone or health fields. A realistic form would invite real personal data into a page that sends it nowhere.
+- Nothing is stored or sent. No cookies, no storage, no network (the CSP blocks them anyway).
+- Taken slots are a fixed sample pattern, not claims about real availability.
+
+## Decision (you chose this): reuse parts of the Calendar-app-Demo
+Source: `/Users/roy/Calendar-app-Demo/` (tested standalone). Copy the logic, not the files, because this page's CSP only allows one inline script pinned by hash (`script-src 'sha256-...'`, no `'self'`). An external `app.js` would be blocked.
+
+| Reuse from the demo | Leave out |
+|---|---|
+| 6-row month builder and the `iso` / `parseIso` / `el` helpers | Events, localStorage, JSON load/save (the page stores nothing; README says so) |
+| Prev / Next / Today with 48px buttons | The add/edit `<dialog>`, form validation, delete |
+| Roving tabindex and arrow-key movement across days and months | "+N more" chips and count badges |
+| `aria-label` per day, `aria-current="date"` for today, `[hidden]{display:none!important}` lesson | The demo's blue palette: use this page's own colors and `--s1..--s6` tokens |
+
+New for the booking prompt: weekends and past days disabled (not focusable, announced as unavailable), then picking a day shows time slots (buttons with `aria-pressed`), then a summary and the call button.
+
+## Plan
+- [x] 1. Get your answers to the questions below.
+- [x] 2. Create branch `feature/booking-calendar` from `main`. Live site stays unchanged until you approve.
+- [x] 3. Markup in `#visit`: step indicator, the four step panels, mockup label, Back / Continue, done screen, and the existing call button.
+- [x] 4. CSS inside the existing `<style>`: about 40 lines on the 4px grid using the page's tokens; AA contrast for selected, disabled, taken and focus states; works at 390px.
+- [x] 5. Script: port the month builder and keyboard movement, add step navigation (about 100 lines in the existing inline script). `textContent` only, no `innerHTML`, no storage, no network. Move focus to each step's heading and announce step changes (`aria-live`).
+- [x] 6. Recompute the CSP script hash and update the `<meta>` tag (rule 12). Confirm the ring still draws and the menu still closes.
+- [x] 7. Test at 390px and 1280px: keyboard, 48px targets, weekend and past days unreachable, slot choice and summary correct, contrast measured, no overflow, 0 console errors.
+- [x] 8. Update README (process table row; "What this is not": the scheduler books nothing) and add a Review section here.
+- [ ] 9. Run `/security-review`, report findings, then merge and push only on your OK.
+
+## Answers so far
+1. Style: **looks like a real booking flow**, labeled as a mockup (answered).
+2. Slots: hourly, 8 AM to 4 PM, to match the "about an hour" visit (my default; say if you want half-hourly).
+3. Branch: `feature/booking-calendar` (my default; nothing touches `main` or the live site until you approve).
+4. Placement (answered): a **full-width card at the bottom of `#visit`**, below the address / hours / call button row and the phone mockup (both kept). The real "Call to book a consultation" button stays above it as the actual way to book. No new nav item: the existing "Illinois" link already goes to `#visit`. On mobile the card stacks under the call button. README text about the two mockups stays true; add the booking flow as a third, labeled mockup.
+
+## Progress (built on branch `feature/booking-calendar`, NOT committed or pushed)
+- Card added at the bottom of `#visit`: "Design mockup" label, 4 steps (visit type, date, time, review) plus a "This was a demo" screen. Real "Call to book a consultation" button and phone mockup are unchanged.
+- Reused from the Calendar demo: 6-row month builder, roving tab stop, arrow / Home / End / PageUp / PageDown keys, per-day labels, the `[hidden]` display fix. Left out: events, storage, dialog, validation.
+- CSP hash recomputed twice (script changed twice): now `sha256-8rYQfwm3wS/iK/iKlsw21CcTGZcJGIx+yFXouWJ7c5g=`.
+
+## Review
+- Flow: visit type (radio cards), date (Mon-Fri, tomorrow through 3 months), time (hourly 8 AM to 4 PM, sample "taken" pattern), review, "Confirm (demo)", then a demo-complete screen with the real phone number and Start over. Back keeps earlier choices.
+- Honesty guardrails: label on every step; the done screen never says "booked" or "confirmed"; no name, email, phone or health fields; nothing stored (localStorage, sessionStorage and cookies all empty after a full run).
+- Tested at 1280px and 390px: validation messages for each step, disabled weekend and taken times ignored by click and keyboard, arrow/Home/End movement, date and time selection, review and done summaries, Start over, no horizontal overflow, buttons 48px and slots 64px, ring still draws 70 dots, mobile menu still closes, 0 console errors (favicon 404 only).
+- Contrast (AA 4.5:1): available days 16.26, unavailable days 5.52, notes and captions 5.52, selected (white on teal) 4.79, Continue button 4.79.
+- Bug found while testing: the grid opened on the current month, where every day was unavailable (today is Nov 30). Fixed so it opens on the month of the first bookable day.
+- Not tested: a real screen reader, forced-colors mode (CSS added, not rendered), Safari and Firefox. The card uses `:has()`, which older browsers ignore (the radio still shows its checked state).
+- Known limits: availability is invented; the date range is relative to the visitor's clock.
+- Still to do: step 9, run `/security-review`, then merge and push only on your OK.
+

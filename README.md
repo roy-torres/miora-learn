@@ -45,6 +45,7 @@ I set the standards first, then built, then audited against them, then revised u
 | 7. Check a decision against Laws of UX | Two identical "Book a consultation" buttons stacked on mobile. | See "A small decision, argued from evidence" below. |
 | 8. Security review | Audited the code for secrets and exploitable code. | Self-hosted fonts, added a Content-Security-Policy, removed `innerHTML`. |
 | 9. Mobile menu | Hiding the desktop nav on phones left no way to reach the sections. I added a "Menu" button (a native `<details>` element) for screens 860px and narrower, then tested it in a browser at 390px and 1280px. | Menu button and links are 48px, link contrast 15.5:1, keyboard works, no overflow. Testing caught a bug: the menu stayed open after tapping a link. One line of script now closes it, and I recomputed the CSP hash. |
+| 10. Booking flow mockup | The page only offered a phone number. I built a four-step booking flow (visit type, date, time, review) in the Visit section, reusing the month grid and keyboard handling from a separate calendar exercise. Every step carries a "Design mockup" label, the last screen says "This was a demo" and points to the real phone number, and there are no personal-data fields. | Weekends, past days and "taken" times are unavailable and announced as such; arrow, Home, End and Page keys move through the dates; targets are 48px; contrast measured at 4.79:1 or better. Testing caught a dead first month (every day unavailable), so the grid now opens on the first bookable day. Because the inline script changed, I recomputed the CSP hash. |
 
 ## What the AI audit found
 
@@ -87,11 +88,11 @@ Decision: hide the header buttons on mobile, keep them on desktop where the head
 
 ## Another deliberate choice: no photography
 
-The page uses no stock photos. It stays minimal, loads fast, and the one ring graphic and two inline mockups (each labeled "sample data") carry the visual story. A photo of a doctor or a blood draw would compete with them and work against the plain, honest tone.
+The page uses no stock photos. It stays minimal, loads fast, and the one ring graphic and the inline mockups (each labeled "sample data" or "design mockup") carry the visual story. A photo of a doctor or a blood draw would compete with them and work against the plain, honest tone.
 
 ## Security notes
 
-- No secrets or personal data in the repo or its git history. No forms, cookies, storage, analytics, or network calls.
+- No secrets or personal data in the repo or its git history. No forms, cookies, storage, analytics, or network calls. The booking mockup runs entirely in the page and keeps its choices only in memory.
 - Fonts are self-hosted (Instrument Sans and Newsreader, SIL Open Font License), so visitors' IP addresses aren't sent to Google.
 - A `<meta>` Content-Security-Policy allows only same-origin fonts and styles and pins the one inline script by SHA-256 hash. I tested it: an injected script didn't run and an outside request was blocked.
 - Known limit: a `<meta>` policy can't set `frame-ancestors`, and GitHub Pages doesn't allow custom headers, so the page can still be framed by other sites.
@@ -101,6 +102,7 @@ The page uses no stock photos. It stays minimal, loads fast, and the one ring gr
 Being clear about limits is part of the design approach:
 
 - **One interview, no usability testing.** Nothing here has been tested with real visitors.
+- **The booking flow books nothing.** It is a labeled mockup. Availability ("taken" times) is a fixed sample pattern, nothing is saved or sent, and it collects no personal details. The real way to book is the clinic's phone number.
 - **"Get Started" is a stand-in.** It links to MIORA's Illinois page because MIORA's own buttons there are placeholders (`#`). Swap in a real onboarding URL.
 - **The nurse practitioner isn't named.** The visit list says "a nurse practitioner" until it's confirmed the name can be public.
 - **"Book a consultation" calls the clinic's public number.** A booking page may exist; I haven't confirmed one.
