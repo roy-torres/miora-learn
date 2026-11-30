@@ -44,6 +44,7 @@ I set the standards first, then built, then audited against them, then revised u
 | 6. Interview | Interviewed a MIORA Wellness Coordinator at Life Time Evanston. | See "What the interview changed" below. |
 | 7. Check a decision against Laws of UX | Two identical "Book a consultation" buttons stacked on mobile. | See "A small decision, argued from evidence" below. |
 | 8. Security review | Audited the code for secrets and exploitable code. | Self-hosted fonts, added a Content-Security-Policy, removed `innerHTML`. |
+| 9. Mobile menu | Hiding the desktop nav on phones left no way to reach the sections. I added a "Menu" button (a native `<details>` element) for screens 860px and narrower, then tested it in a browser at 390px and 1280px. | Menu button and links are 48px, link contrast 15.5:1, keyboard works, no overflow. Testing caught a bug: the menu stayed open after tapping a link. One line of script now closes it, and I recomputed the CSP hash. |
 
 ## What the AI audit found
 
@@ -82,7 +83,7 @@ On mobile, the header's "Book a consultation" sat directly above an identical he
 - *Hick's Law*: fewer choices means faster decisions.
 - *Cognitive Load*: unnecessary elements add load.
 
-Decision: hide the header buttons on mobile, keep them on desktop where the header is far from the hero. The header isn't sticky, so no always-visible button was lost.
+Decision: hide the header buttons on mobile, keep them on desktop where the header is far from the hero. The header isn't sticky, so no always-visible button was lost. The page's section links are reachable on phones through the new "Menu" button (step 9).
 
 ## Another deliberate choice: no photography
 
@@ -101,6 +102,7 @@ Being clear about limits is part of the design approach:
 
 - **One interview, no usability testing.** Nothing here has been tested with real visitors.
 - **"Get Started" is a stand-in.** It links to MIORA's Illinois page because MIORA's own buttons there are placeholders (`#`). Swap in a real onboarding URL.
+- **The nurse practitioner isn't named.** The visit list says "a nurse practitioner" until it's confirmed the name can be public.
 - **"Book a consultation" calls the clinic's public number.** A booking page may exist; I haven't confirmed one.
 - **Medical claims are MIORA's, not mine.** The evidence section labels each one *Well established*, *Mixed or limited*, or *Emerging or unproven*, with sources.
 
