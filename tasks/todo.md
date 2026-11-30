@@ -194,7 +194,11 @@ Work is parked on branch `wip/mobile-menu`. Nothing from it is pushed or live. `
 - Inline script is unchanged, so the CSP hash does not need recomputing.
 
 ## To resume
-- [ ] 1. Test the mobile menu at 390px and 1280px (Playwright or a local server). Check keyboard use, 48px targets, contrast, and that the menu closes after a link is tapped.
+- [x] 1. Test the mobile menu at 390px and 1280px (Playwright or a local server). Check keyboard use, 48px targets, contrast, and that the menu closes after a link is tapped.
+  - Passed at 390px: Menu button and all 5 links are 48px, panel fits (24px side margins), no horizontal overflow, link contrast 15.5:1, tab order is skip link, logo, Menu, links, and Enter opens it.
+  - Passed at 1280px: mobile menu hidden, desktop nav shown, no overflow.
+  - Found: the menu stayed open after tapping a link. Fixed with one line in the inline script (closes the `<details>` on link click).
+  - Because the inline script changed, the CSP hash was recomputed (rule 12) and updated in the `<meta>` tag. Verified: ring still draws 70 dots, 0 console errors.
 - [ ] 2. If it works, merge `wip/mobile-menu` into `main`. If not, simplify or drop it.
 - [ ] 3. Run `/security-review` before pushing (rule 11), then push and verify live.
 - [ ] 4. Still open from earlier: a real "Get Started" URL; whether a booking page exists; whether the nurse practitioner can be named publicly.

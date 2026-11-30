@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn your Metabolic Code | MIORA Illinois (design concept)</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RbuYj/eRdq2qaPozQ3dsUwXNSPGvRlxLwpfVQAeJnWE='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7cNNYdUAV7x3ypkoOyt/xG51k7Cv1nqtdf9rzxMmTTw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A plain-language guide to how AI helps clinicians read 70+ biomarkers. Design concept for MIORA Illinois.">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -427,6 +427,7 @@ triads.forEach((x,g)=>{const li=document.createElement('li'),b=document.createEl
   b.type='button';b.append(x.n,s);b.addEventListener('click',()=>select(g));
   li.appendChild(b);list.appendChild(li)});
 select(1);
+document.querySelectorAll('.menu nav a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
 </script>
 </body>
 </html>
