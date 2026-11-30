@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn your Metabolic Code | MIORA Illinois (design concept)</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7cNNYdUAV7x3ypkoOyt/xG51k7Cv1nqtdf9rzxMmTTw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8rYQfwm3wS/iK/iKlsw21CcTGZcJGIx+yFXouWJ7c5g='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A plain-language guide to how AI helps clinicians read 70+ biomarkers. Design concept for MIORA Illinois.">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -152,6 +152,56 @@ figcaption{font-size:14px;color:var(--ink-3);margin-top:var(--s2);text-align:cen
 .visit dl{display:grid;grid-template-columns:120px 1fr;gap:var(--s1) var(--s3);margin:var(--s4) 0}
 .visit dt{color:var(--ink-3);font-size:15px}
 .visit dd{color:var(--ink)}
+
+/* booking mockup (nothing is stored or sent) */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button.btn{border:0;font-family:inherit;cursor:pointer}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{background:var(--ink)}
+.btn.icon{min-width:48px;padding:0;justify-content:center;font-size:24px;line-height:1}
+.book{max-width:720px;margin-top:var(--s8);padding:var(--s4);background:#fff;border:1px solid var(--line);border-radius:24px}
+.book>*+*,.bstep>*+*{margin-top:var(--s2)}
+.book-flag{display:inline-block;padding:var(--s1) var(--s2);border-radius:999px;box-shadow:inset 0 0 0 2px var(--amber);font-size:14px;line-height:1.4;color:var(--ink)}
+.book-prog{font-size:14px;color:var(--ink-3)}
+.bh{font:400 24px/1.2 var(--serif);color:var(--ink)}
+.book fieldset{border:0;padding:0;min-width:0}
+.book-types{display:grid;gap:var(--s2)}
+.card{display:flex;gap:var(--s2);align-items:center;min-height:72px;padding:var(--s2) var(--s3);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.card input{width:24px;height:24px;accent-color:var(--glass-d);flex:none}
+.card strong{display:block;font-weight:500}
+.card small{display:block;font-size:14px;color:var(--ink-3)}
+.card:has(input:checked){box-shadow:inset 0 0 0 2px var(--glass-d);background:var(--paper)}
+.card:has(input:focus-visible){outline:2px solid var(--glass-d);outline-offset:3px}
+.btool{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.btool div{display:flex;gap:var(--s1)}
+.bmonth{font:400 22px/1.2 var(--serif);color:var(--ink)}
+.bgrid{width:100%;table-layout:fixed;border-collapse:collapse}
+.bgrid th{padding:var(--s1) 0;font-size:14px;font-weight:500;color:var(--ink-3)}
+.bgrid td{padding:2px;text-align:center}
+.bday{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:0;border:0;border-radius:12px;background:none;box-shadow:inset 0 0 0 1px var(--line);font:500 16px var(--sans);color:var(--ink);cursor:pointer}
+.bday:hover{background:var(--fog)}
+.bday.off{box-shadow:none;background:none;font-weight:400;color:var(--ink-3);cursor:not-allowed}
+.bday[aria-pressed="true"]{background:var(--glass-d);color:#fff;box-shadow:none}
+.bslots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.bslot{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:0;border:0;border-radius:12px;background:none;box-shadow:inset 0 0 0 1px var(--line);font:500 16px var(--sans);color:var(--ink);cursor:pointer}
+.bslot:hover{background:var(--fog)}
+.bslot small{font-size:14px;font-weight:400}
+.bslot.off{background:var(--paper);box-shadow:none;color:var(--ink-3);text-decoration:line-through;cursor:not-allowed}
+.bslot.off small{text-decoration:none}
+.bslot[aria-pressed="true"]{background:var(--glass-d);color:#fff;box-shadow:none}
+.bnote{font-size:14px;color:var(--ink-3)}
+.berr{padding:var(--s1) var(--s2);border-left:4px solid var(--amber);background:var(--paper);color:var(--ink);font-weight:500}
+.bnav{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+@media (forced-colors:active){
+  .bday[aria-pressed="true"],.bslot[aria-pressed="true"],.card:has(input:checked){outline:3px solid Highlight}
+  .bday.off,.bslot.off{color:GrayText}
+}
+@media (max-width:860px){
+  .book{margin-top:var(--s6);padding:var(--s2);border-radius:16px}
+  .bslots{grid-template-columns:repeat(2,1fr)}
+  .bnav .btn{flex:1;justify-content:center}
+}
 footer{padding:var(--s6) 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
 footer p{max-width:80ch;color:var(--ink-3)}
 
@@ -388,6 +438,72 @@ footer p{max-width:80ch;color:var(--ink-3)}
     <figcaption>Sample plan, not a real patient.</figcaption>
     </figure>
   </div>
+  <div class="wrap">
+    <div class="book" id="book" role="group" aria-labelledby="book-h">
+      <p class="book-flag"><strong>Design mockup.</strong> Not connected to MIORA or Life Time. No appointment is made.</p>
+      <h3 id="book-h">Book a consultation</h3>
+      <p class="book-prog" id="book-prog"></p>
+
+      <div class="bstep" data-step="1">
+        <h4 class="bh" tabindex="-1">Choose your visit</h4>
+        <fieldset class="book-types">
+          <legend class="sr">Visit type</legend>
+          <label class="card"><input type="radio" name="vt" value="In person" data-where="Life Time Evanston, 1618 Sherman Ave, Evanston, Illinois 60201"><span><strong>In person</strong><small>Life Time Evanston, 1618 Sherman Ave</small></span></label>
+          <label class="card"><input type="radio" name="vt" value="Virtual" data-where="Video visit, from anywhere in Illinois"><span><strong>Virtual</strong><small>From home, anywhere in Illinois</small></span></label>
+        </fieldset>
+      </div>
+
+      <div class="bstep" data-step="2" hidden>
+        <h4 class="bh" tabindex="-1">Pick a date</h4>
+        <div class="btool">
+          <p class="bmonth" id="bmonth" aria-live="polite"></p>
+          <div>
+            <button type="button" class="btn ghost icon" id="bprev" aria-label="Previous month">&#8249;</button>
+            <button type="button" class="btn ghost icon" id="bnextm" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <table class="bgrid" role="grid" aria-labelledby="bmonth">
+          <thead><tr>
+            <th scope="col"><span aria-hidden="true">Sun</span><span class="sr">Sunday</span></th>
+            <th scope="col"><span aria-hidden="true">Mon</span><span class="sr">Monday</span></th>
+            <th scope="col"><span aria-hidden="true">Tue</span><span class="sr">Tuesday</span></th>
+            <th scope="col"><span aria-hidden="true">Wed</span><span class="sr">Wednesday</span></th>
+            <th scope="col"><span aria-hidden="true">Thu</span><span class="sr">Thursday</span></th>
+            <th scope="col"><span aria-hidden="true">Fri</span><span class="sr">Friday</span></th>
+            <th scope="col"><span aria-hidden="true">Sat</span><span class="sr">Saturday</span></th>
+          </tr></thead>
+          <tbody id="bbody"></tbody>
+        </table>
+        <p class="bnote" id="bpicked" aria-live="polite"></p>
+      </div>
+
+      <div class="bstep" data-step="3" hidden>
+        <h4 class="bh" tabindex="-1">Pick a time</h4>
+        <p class="bnote" id="bday"></p>
+        <div class="bslots" id="bslots" role="group" aria-labelledby="bday"></div>
+        <p class="bnote">Availability shown is sample data.</p>
+      </div>
+
+      <div class="bstep" data-step="4" hidden>
+        <h4 class="bh" tabindex="-1">Review your request</h4>
+        <dl id="bsum"></dl>
+      </div>
+
+      <div class="bstep" data-step="5" hidden>
+        <h4 class="bh" tabindex="-1">This was a demo</h4>
+        <p>No appointment was made, and nothing you chose was saved or sent.</p>
+        <dl id="bdone"></dl>
+        <p>To book for real, call the clinic.</p>
+        <a class="btn glass" href="tel:8474489724">Call 847-448-9724</a>
+      </div>
+
+      <p class="berr" id="berr" role="alert" hidden></p>
+      <div class="bnav">
+        <button type="button" class="btn ghost" id="bback" hidden>Back</button>
+        <button type="button" class="btn glass" id="bnext">Continue</button>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -428,6 +544,146 @@ triads.forEach((x,g)=>{const li=document.createElement('li'),b=document.createEl
   li.appendChild(b);list.appendChild(li)});
 select(1);
 document.querySelectorAll('.menu nav a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
+
+/* Booking mockup. Nothing is stored or sent. */
+(()=>{
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const hr=h=>`${h%12||12}:00 ${h<12?'AM':'PM'}`;
+const today=new Date();
+const earliest=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+let fo=new Date(earliest);while(fo.getDay()===0||fo.getDay()===6)fo=new Date(fo.getFullYear(),fo.getMonth(),fo.getDate()+1);
+const first=new Date(fo.getFullYear(),fo.getMonth(),1);    /* month of the first bookable day */
+const latest=new Date(first.getFullYear(),first.getMonth()+3,0);
+const ahead=d=>(d.getFullYear()-first.getFullYear())*12+d.getMonth()-first.getMonth();
+const open=d=>d.getDay()>0&&d.getDay()<6&&d>=earliest&&d<=latest;
+const HOURS=[8,9,10,11,12,13,14,15,16],NAMES=['Visit type','Date','Time','Review'];
+const taken=(k,h)=>(Number(k.slice(8))*3+h*5+Number(k.slice(5,7)))%4===0;  /* fixed sample pattern */
+const PICK='Open Monday to Friday, from tomorrow, up to three months ahead.';
+let step=1,view=new Date(first),active=null,sel={label:'',where:'',date:'',time:null};
+const steps=[...document.querySelectorAll('.bstep')];
+
+function err(m){const e=$('#berr');e.textContent=m;e.hidden=false}
+function clearErr(){$('#berr').hidden=true}
+function focusDay(k){active=k;document.querySelectorAll('.bday').forEach(b=>{b.tabIndex=b.dataset.date===k?0:-1});
+  const b=document.querySelector(`.bday[data-date="${k}"]`);if(b)b.focus()}
+
+function grid(){
+  const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m,1).getDay();
+  $('#bmonth').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('#bprev').setAttribute('aria-disabled',String(ahead(view)<=0));
+  $('#bnextm').setAttribute('aria-disabled',String(ahead(view)>=2));
+  if(!active||parse(active).getMonth()!==m){
+    let d=new Date(y,m,1);while(d.getMonth()===m&&!open(d))d=new Date(y,m,d.getDate()+1);
+    active=iso(d.getMonth()===m?d:new Date(y,m,1));
+  }
+  const tb=$('#bbody');tb.replaceChildren();
+  for(let r=0;r<6;r++){
+    if(r>=4&&new Date(y,m,1-n+r*7).getMonth()!==m)break;
+    const tr=document.createElement('tr');
+    for(let c=0;c<7;c++){
+      const d=new Date(y,m,1-n+r*7+c),td=document.createElement('td');
+      if(d.getMonth()===m){
+        const k=iso(d),ok=open(d),b=el('button','bday',String(d.getDate()));
+        b.type='button';b.dataset.date=k;b.tabIndex=k===active?0:-1;
+        b.setAttribute('aria-label',fmt(d)+(ok?'':', unavailable'));
+        if(ok)b.setAttribute('aria-pressed',String(k===sel.date));
+        else{b.setAttribute('aria-disabled','true');b.classList.add('off')}
+        td.append(b);
+      }
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+}
+function go(t){   /* move focus to date t, switching month if allowed */
+  if(t.getMonth()!==view.getMonth()||t.getFullYear()!==view.getFullYear()){
+    if(ahead(t)<0||ahead(t)>2)return;
+    view=new Date(t.getFullYear(),t.getMonth(),1);active=iso(t);grid();
+  }
+  focusDay(iso(t));
+}
+$('#bbody').addEventListener('keydown',e=>{
+  const b=e.target.closest('.bday');if(!b)return;
+  const d=parse(b.dataset.date),k=e.key,add=n=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const lastDay=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  let t;
+  if(k==='ArrowLeft')t=add(-1);else if(k==='ArrowRight')t=add(1);
+  else if(k==='ArrowUp')t=add(-7);else if(k==='ArrowDown')t=add(7);
+  else if(k==='Home')t=new Date(d.getFullYear(),d.getMonth(),Math.max(1,d.getDate()-d.getDay()));
+  else if(k==='End')t=new Date(d.getFullYear(),d.getMonth(),Math.min(lastDay,d.getDate()+6-d.getDay()));
+  else if(k==='PageUp'||k==='PageDown'){
+    const mm=d.getMonth()+(k==='PageUp'?-1:1);
+    t=new Date(d.getFullYear(),mm,Math.min(d.getDate(),new Date(d.getFullYear(),mm+1,0).getDate()));
+  }else return;
+  e.preventDefault();go(t);
+});
+$('#bbody').addEventListener('click',e=>{
+  const b=e.target.closest('.bday');if(!b||b.getAttribute('aria-disabled')==='true')return;
+  if(sel.date!==b.dataset.date)sel.time=null;
+  sel.date=b.dataset.date;clearErr();grid();focusDay(sel.date);
+  $('#bpicked').textContent='Selected: '+fmt(parse(sel.date));
+});
+[['#bprev',-1],['#bnextm',1]].forEach(([id,n])=>$(id).addEventListener('click',()=>{
+  const t=new Date(view.getFullYear(),view.getMonth()+n,1);
+  if(ahead(t)<0||ahead(t)>2)return;
+  view=t;grid();
+}));
+
+function slots(){
+  const d=parse(sel.date),box=$('#bslots');
+  $('#bday').textContent='One-hour visits on '+fmt(d);
+  box.replaceChildren();
+  HOURS.forEach(h=>{
+    const b=el('button','bslot'),tk=taken(sel.date,h);
+    b.type='button';b.dataset.h=h;b.append(el('span','',hr(h)));
+    if(tk){b.append(el('small','','Taken'));b.setAttribute('aria-disabled','true');b.classList.add('off')}
+    else b.setAttribute('aria-pressed',String(sel.time===h));
+    box.append(b);
+  });
+}
+$('#bslots').addEventListener('click',e=>{
+  const b=e.target.closest('.bslot');if(!b||b.getAttribute('aria-disabled')==='true')return;
+  sel.time=Number(b.dataset.h);clearErr();
+  document.querySelectorAll('.bslot:not(.off)').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+document.querySelectorAll('input[name="vt"]').forEach(r=>r.addEventListener('change',()=>{
+  sel.label=r.value;sel.where=r.dataset.where;clearErr();
+}));
+
+function summary(dl){
+  dl.replaceChildren();
+  [['Visit',sel.label],['Where',sel.where],['Date',fmt(parse(sel.date))],['Time',`${hr(sel.time)} to ${hr(sel.time+1)}`]]
+    .forEach(([k,v])=>dl.append(el('dt','',k),el('dd','',v)));
+}
+function show(n,focus){
+  step=n;steps.forEach(s=>{s.hidden=Number(s.dataset.step)!==n});clearErr();
+  $('#book-prog').textContent=n<5?`Step ${n} of 4: ${NAMES[n-1]}`:'Demo complete';
+  $('#bback').hidden=n===1||n===5;
+  $('#bnext').textContent=n===4?'Confirm (demo)':n===5?'Start over':'Continue';
+  if(n===2){grid();$('#bpicked').textContent=sel.date?'Selected: '+fmt(parse(sel.date)):PICK}
+  if(n===3)slots();
+  if(n===4)summary($('#bsum'));
+  if(n===5)summary($('#bdone'));
+  if(focus)steps.find(s=>!s.hidden).querySelector('.bh').focus();
+}
+$('#bnext').addEventListener('click',()=>{
+  if(step===1&&!sel.label)return err('Please choose a visit type to continue.');
+  if(step===2&&!sel.date)return err('Please choose an available date to continue.');
+  if(step===3&&sel.time===null)return err('Please choose an available time to continue.');
+  if(step===5){
+    sel={label:'',where:'',date:'',time:null};view=new Date(first);active=null;
+    document.querySelectorAll('input[name="vt"]').forEach(r=>{r.checked=false});
+    return show(1,true);
+  }
+  show(step+1,true);
+});
+$('#bback').addEventListener('click',()=>show(step-1,true));
+show(1,false);
+})();
 </script>
 </body>
 </html>
