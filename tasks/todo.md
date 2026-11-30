@@ -199,6 +199,6 @@ Work is parked on branch `wip/mobile-menu`. Nothing from it is pushed or live. `
   - Passed at 1280px: mobile menu hidden, desktop nav shown, no overflow.
   - Found: the menu stayed open after tapping a link. Fixed with one line in the inline script (closes the `<details>` on link click).
   - Because the inline script changed, the CSP hash was recomputed (rule 12) and updated in the `<meta>` tag. Verified: ring still draws 70 dots, 0 console errors.
-- [ ] 2. If it works, merge `wip/mobile-menu` into `main`. If not, simplify or drop it.
-- [ ] 3. Run `/security-review` before pushing (rule 11), then push and verify live.
+- [x] 2. If it works, merge `wip/mobile-menu` into `main`. If not, simplify or drop it.
+- [x] 3. Run `/security-review` before pushing (rule 11), then push and verify live.
 - [ ] 4. Still open from earlier: a real "Get Started" URL; whether a booking page exists; whether the nurse practitioner can be named publicly.
