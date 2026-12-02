@@ -273,3 +273,31 @@ New for the booking prompt: weekends and past days disabled (not focusable, anno
 - Known limits: availability is invented; the date range is relative to the visitor's clock.
 - Still to do: step 9, run `/security-review`, then merge and push only on your OK.
 
+
+---
+
+# Polish: remaining a11y patches + booking flow ending (branch `polish/a11y-booking-end`)
+
+Source: the accessibility review and the Laws of UX review of the MIORA page. Approved by you ("start on steps 1 and 2").
+
+## Plan
+- [x] 1a. Smooth scrolling only when the visitor has not asked for reduced motion. AC: `scroll-behavior:smooth` sits inside `@media (prefers-reduced-motion:no-preference)`.
+- [x] 1b. Desktop header links and logo 48px tall. AC: measured at 1280px; header still aligned; mobile menu unchanged.
+- [x] 1c. `<main id="main" tabindex="-1">` plus no outline on `main:focus`. AC: skip link moves focus into main; Tab after it reaches "Book a consultation".
+- [x] 2a. "Start over" becomes an outline button on the last screen. AC: one solid dark button (Call) on that screen; Continue and Confirm stay solid.
+- [x] 2b. Thin progress bar under "Step N of 4". AC: 25%, 50%, 75%, 100% across steps and 100% on the done screen; hidden from screen readers (text already says the step).
+- [x] 2c. "In person" pre-selected. AC: Continue works on first click; Start over restores the default.
+- [x] 3. Script changed, so recompute the CSP hash (rule 12).
+- [x] 4. Test at 1280px, 390px and 320px: full flow, keyboard, contrast, no overflow, 0 console errors; ring and mobile menu still work.
+- [x] 5. README: booking flow row mentions the progress bar and default. Review section here.
+- [ ] 6. Run `/security-review`, then commit, merge and push only on your OK.
+
+## Review
+- **Step 1 (a11y):** `scroll-behavior:smooth` now sits inside `prefers-reduced-motion:no-preference`. Header nav links and the logo are 48px tall (header height unchanged at 96px). `<main id="main" tabindex="-1">` with no focus outline: the skip link now moves focus into `main`, and the next Tab lands on "Book a consultation".
+- **Step 2 (booking flow):** a thin progress bar under "Step N of 4" (25%, 50%, 75%, 100%; 100% on the done screen; `aria-hidden`, the text already says the step; fill vs track 3.43:1). "In person" is pre-selected (Continue works on the first click; Start over restores it). "Start over" is an outline button on the last screen, so "Call 847-448-9724" is the only solid button there.
+- **Script changed:** CSP hash recomputed (now `sha256-3HK9iYhJJ6My4an48N7zl8hb/FTa9JVqzw+SQ3Crw20=`) and checked against the script. The page runs with 0 console errors (favicon 404 only).
+- **Tested at 1280px, 390px, 320px:** full flow with bar widths at every step, no overflow, mobile menu still closes after a tap, ring still draws 70 dots, nothing stored (localStorage, sessionStorage, cookies all empty).
+- **Not tested:** the reduced-motion rule is checked in the CSS but was not rendered with the setting turned on; no real screen reader; Safari and Firefox.
+- **Still open (needs real answers):** a real "Get Started" URL, whether a booking page exists, whether the nurse practitioner can be named publicly.
+- **Still to do:** `/security-review`, then commit, merge and push only on your OK.
+
