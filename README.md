@@ -9,9 +9,9 @@ A one-page, plain-language guide that helps a first-time visitor understand MIOR
 ## 30-second summary
 
 - **What:** A single-page guide that explains MIORA's blood-based "Metabolic Code" and how AI is used, for skeptical first-time visitors.
-- **How I worked:** Set design standards first (4px grid, 48px buttons, WCAG AA), measured the page against them, audited it against *UX for AI*, revised it using an interview with a MIORA Wellness Coordinator, then added a booking-flow mockup and reviewed the whole page for accessibility and against the Laws of UX.
+- **How I worked:** Set design standards first (4px grid, 48px buttons, WCAG AA), measured my own first draft against them, audited it against *UX for AI*, revised it using an interview with a MIORA Wellness Coordinator, then added a booking-flow mockup and reviewed the whole page for accessibility and against the Laws of UX.
 - **Biggest decisions:** Honest limits up front (the method is labeled "unproven"); two clearly different calls to action for two kinds of visitors; plain wording to ease the fear of being judged or up-sold; a booking flow that looks real but is labeled a mockup and collects no personal data.
-- **Measured fixes:** Text contrast 4.12:1 to 5.27:1; header button 40px to 48px and header links 24px to 48px; fonts self-hosted and a Content-Security-Policy added.
+- **Measured fixes (to my own first draft):** Text contrast 4.12:1 to 5.27:1; header button 40px to 48px and header links 24px to 48px; fonts self-hosted and a Content-Security-Policy added.
 - **Limits:** One interview, no usability testing with real visitors. "Get Started" is a stand-in link.
 - **Try it:** Open the [live site](https://roy-torres.github.io/miora-learn/) and scroll to the end, or use the "Book a visit" link in the header, to walk through the booking mockup.
 - **Where to look:** [Process table](#how-i-worked) for the steps, [interview changes](#what-the-interview-changed) for the evidence behind the design, [`tasks/todo.md`](tasks/todo.md) for the full log.
@@ -38,7 +38,7 @@ I set the standards first, then built, then audited against them, then revised u
 | Step | What I did | What it changed |
 |---|---|---|
 | 1. Set the rules | Wrote project rules: 4px spacing grid, 48px buttons, WCAG AA, and two reference books (a UI design book and *UX for AI* by Greg Nudelman). | Every later decision had something to be checked against. |
-| 2. Accessibility pass | Measured instead of guessing. The header button was 40px (rule: 48px). The tertiary text color failed AA at 4.12:1 on the page background and 3.65:1 on the grey band. | Button to 48px. Text color darkened to 5.27:1 and 4.66:1. I also fixed a code comment that claimed a ratio it didn't meet. |
+| 2. Accessibility pass | Measured my own first draft instead of guessing (this audit is of my draft, not of MIORA's live site). The header button was 40px (rule: 48px). The tertiary text color failed AA at 4.12:1 on the page background and 3.65:1 on the grey band. | Button to 48px. Text color darkened to 5.27:1 and 4.66:1. I also fixed a code comment that claimed a ratio it didn't meet. |
 | 3. Ship early | Deployed to GitHub Pages so I could review the real page. | Found a typography problem I hadn't seen locally (next row). |
 | 4. Typography | Heading letters ("rn" in "Learn") nearly touched at 79px. I tried tracking `-.015em`, then `-.005em`, then `0`, previewing each. | Settled on `0` with kerning on. |
 | 5. Audit against *UX for AI* | Reviewed the page against the book. Strengths: AI "reads the pattern," people decide; flags are amber, not red; the evidence section admits the method is unproven. I found six gaps. | See "What the AI audit found" below. |
