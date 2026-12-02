@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn your Metabolic Code | MIORA Illinois (design concept)</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8rYQfwm3wS/iK/iKlsw21CcTGZcJGIx+yFXouWJ7c5g='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HK9iYhJJ6My4an48N7zl8hb/FTa9JVqzw+SQ3Crw20='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A plain-language guide to how AI helps clinicians read 70+ biomarkers. Design concept for MIORA Illinois.">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -27,7 +27,7 @@
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--glass-d);outline-offset:3px;border-radius:4px}
@@ -43,9 +43,9 @@ p{max-width:60ch;color:var(--ink-2)}
 /* header */
 header{padding:var(--s3) 0;position:relative}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
-.logo{font:600 20px var(--sans);letter-spacing:.14em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;min-height:48px;font:600 20px var(--sans);letter-spacing:.14em;text-decoration:none}
 nav{display:flex;gap:var(--s4);font-size:15px}
-nav a{text-decoration:none;color:var(--ink-2)}nav a:hover{color:var(--ink)}
+nav a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;color:var(--ink-2)}nav a:hover{color:var(--ink)}
 .menu{display:none;border:0}
 .menu summary{min-height:48px;padding:0 var(--s2);align-items:center;font:500 16px var(--sans);border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink)}
 .menu summary::after{content:none}
@@ -190,7 +190,10 @@ button.btn{border:0;font-family:inherit;cursor:pointer}
 .bslot.off{background:var(--paper);box-shadow:none;color:var(--ink-3);text-decoration:line-through;cursor:not-allowed}
 .bslot.off small{text-decoration:none}
 .bslot[aria-pressed="true"]{background:var(--glass-d);color:#fff;box-shadow:none}
+main:focus{outline:none}
 .bnote{font-size:14px;color:var(--ink-3)}
+.bbar{height:4px;border-radius:2px;background:var(--line)}
+.bbar::before{content:"";display:block;height:100%;width:calc(var(--step,1)*25%);border-radius:2px;background:var(--glass-d)}
 .berr{padding:var(--s1) var(--s2);border-left:4px solid var(--amber);background:var(--paper);color:var(--ink);font-weight:500}
 .bnav{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 @media (forced-colors:active){
@@ -247,7 +250,7 @@ footer p{max-width:80ch;color:var(--ink-3)}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
@@ -443,12 +446,13 @@ footer p{max-width:80ch;color:var(--ink-3)}
       <p class="book-flag"><strong>Design mockup.</strong> Not connected to MIORA or Life Time. No appointment is made.</p>
       <h3 id="book-h">Book a consultation</h3>
       <p class="book-prog" id="book-prog"></p>
+      <div class="bbar" aria-hidden="true"></div>
 
       <div class="bstep" data-step="1">
         <h4 class="bh" tabindex="-1">Choose your visit</h4>
         <fieldset class="book-types">
           <legend class="sr">Visit type</legend>
-          <label class="card"><input type="radio" name="vt" value="In person" data-where="Life Time Evanston, 1618 Sherman Ave, Evanston, Illinois 60201"><span><strong>In person</strong><small>Life Time Evanston, 1618 Sherman Ave</small></span></label>
+          <label class="card"><input type="radio" name="vt" value="In person" checked data-where="Life Time Evanston, 1618 Sherman Ave, Evanston, Illinois 60201"><span><strong>In person</strong><small>Life Time Evanston, 1618 Sherman Ave</small></span></label>
           <label class="card"><input type="radio" name="vt" value="Virtual" data-where="Video visit, from anywhere in Illinois"><span><strong>Virtual</strong><small>From home, anywhere in Illinois</small></span></label>
         </fieldset>
       </div>
@@ -565,6 +569,11 @@ const taken=(k,h)=>(Number(k.slice(8))*3+h*5+Number(k.slice(5,7)))%4===0;  /* fi
 const PICK='Open Monday to Friday, from tomorrow, up to three months ahead.';
 let step=1,view=new Date(first),active=null,sel={label:'',where:'',date:'',time:null};
 const steps=[...document.querySelectorAll('.bstep')];
+function defaults(){   /* pre-select "In person", the most common choice */
+  const r=document.querySelector('input[name="vt"][value="In person"]');
+  r.checked=true;sel.label=r.value;sel.where=r.dataset.where;
+}
+defaults();
 
 function err(m){const e=$('#berr');e.textContent=m;e.hidden=false}
 function clearErr(){$('#berr').hidden=true}
@@ -661,9 +670,11 @@ function summary(dl){
 }
 function show(n,focus){
   step=n;steps.forEach(s=>{s.hidden=Number(s.dataset.step)!==n});clearErr();
+  $('#book').style.setProperty('--step',Math.min(n,4));
   $('#book-prog').textContent=n<5?`Step ${n} of 4: ${NAMES[n-1]}`:'Demo complete';
   $('#bback').hidden=n===1||n===5;
   $('#bnext').textContent=n===4?'Confirm (demo)':n===5?'Start over':'Continue';
+  $('#bnext').classList.toggle('ghost',n===5);
   if(n===2){grid();$('#bpicked').textContent=sel.date?'Selected: '+fmt(parse(sel.date)):PICK}
   if(n===3)slots();
   if(n===4)summary($('#bsum'));
@@ -675,8 +686,7 @@ $('#bnext').addEventListener('click',()=>{
   if(step===2&&!sel.date)return err('Please choose an available date to continue.');
   if(step===3&&sel.time===null)return err('Please choose an available time to continue.');
   if(step===5){
-    sel={label:'',where:'',date:'',time:null};view=new Date(first);active=null;
-    document.querySelectorAll('input[name="vt"]').forEach(r=>{r.checked=false});
+    sel={label:'',where:'',date:'',time:null};view=new Date(first);active=null;defaults();
     return show(1,true);
   }
   show(step+1,true);

@@ -9,10 +9,11 @@ A one-page, plain-language guide that helps a first-time visitor understand MIOR
 ## 30-second summary
 
 - **What:** A single-page guide that explains MIORA's blood-based "Metabolic Code" and how AI is used, for skeptical first-time visitors.
-- **How I worked:** Set design standards first (4px grid, 48px buttons, WCAG AA), measured the page against them, audited it against *UX for AI*, then revised it using an interview with a MIORA Wellness Coordinator.
-- **Biggest decisions:** Honest limits up front (the method is labeled "unproven"); two clearly different calls to action for two kinds of visitors; plain wording to ease the fear of being judged or up-sold.
-- **Measured fixes:** Text contrast 4.12:1 to 5.27:1; header button 40px to 48px; fonts self-hosted and a Content-Security-Policy added.
+- **How I worked:** Set design standards first (4px grid, 48px buttons, WCAG AA), measured the page against them, audited it against *UX for AI*, revised it using an interview with a MIORA Wellness Coordinator, then added a booking-flow mockup and reviewed the whole page for accessibility and against the Laws of UX.
+- **Biggest decisions:** Honest limits up front (the method is labeled "unproven"); two clearly different calls to action for two kinds of visitors; plain wording to ease the fear of being judged or up-sold; a booking flow that looks real but is labeled a mockup and collects no personal data.
+- **Measured fixes:** Text contrast 4.12:1 to 5.27:1; header button 40px to 48px and header links 24px to 48px; fonts self-hosted and a Content-Security-Policy added.
 - **Limits:** One interview, no usability testing with real visitors. "Get Started" is a stand-in link.
+- **Try it:** Open the [live site](https://roy-torres.github.io/miora-learn/) and scroll to the end, or use the "Book a visit" link in the header, to walk through the booking mockup.
 - **Where to look:** [Process table](#how-i-worked) for the steps, [interview changes](#what-the-interview-changed) for the evidence behind the design, [`tasks/todo.md`](tasks/todo.md) for the full log.
 
 ---
@@ -45,7 +46,8 @@ I set the standards first, then built, then audited against them, then revised u
 | 7. Check a decision against Laws of UX | Two identical "Book a consultation" buttons stacked on mobile. | See "A small decision, argued from evidence" below. |
 | 8. Security review | Audited the code for secrets and exploitable code. | Self-hosted fonts, added a Content-Security-Policy, removed `innerHTML`. |
 | 9. Mobile menu | Hiding the desktop nav on phones left no way to reach the sections. I added a "Menu" button (a native `<details>` element) for screens 860px and narrower, then tested it in a browser at 390px and 1280px. | Menu button and links are 48px, link contrast 15.5:1, keyboard works, no overflow. Testing caught a bug: the menu stayed open after tapping a link. One line of script now closes it, and I recomputed the CSP hash. |
-| 10. Booking flow mockup | The page only offered a phone number. I built a four-step booking flow (visit type, date, time, review) in the Visit section, reusing the month grid and keyboard handling from a separate calendar exercise. Every step carries a "Design mockup" label, the last screen says "This was a demo" and points to the real phone number, and there are no personal-data fields. | Weekends, past days and "taken" times are unavailable and announced as such; arrow, Home, End and Page keys move through the dates; targets are 48px; contrast measured at 4.79:1 or better. Testing caught a dead first month (every day unavailable), so the grid now opens on the first bookable day. Because the inline script changed, I recomputed the CSP hash. |
+| 10. Booking flow mockup | The page only offered a phone number. I built a four-step booking flow (visit type, date, time, review) in the Visit section, reusing the month grid and keyboard handling from a separate calendar exercise. Every step carries a "Design mockup" label, the last screen says "This was a demo" and points to the real phone number, and there are no personal-data fields. A progress bar shows how far along you are, and "In person" is pre-selected so the first step takes one click. | Weekends, past days and "taken" times are unavailable and announced as such; arrow, Home, End and Page keys move through the dates; targets are 48px; contrast measured at 4.79:1 or better. Testing caught a dead first month (every day unavailable), so the grid now opens on the first bookable day. Because the inline script changed, I recomputed the CSP hash. |
+| 11. Review the new flow | Ran an accessibility check and a Laws of UX review on the whole page, including the booking flow. | Header links and logo raised to 48px; smooth scrolling now respects "reduce motion"; the skip link moves focus into the page. Teal is reserved for "Get Started" (the booking buttons are dark, like the other "book" buttons); the last screen ends warmly but still says it was a demo; the nav's last item is now "Book a visit"; "Start over" is an outline button so only the real call button is solid. |
 
 ## What the AI audit found
 
@@ -112,6 +114,7 @@ Being clear about limits is part of the design approach:
 
 - Test the page with a handful of first-time visitors, especially people in the "normal range."
 - Confirm a real onboarding URL and booking path.
+- Test the booking mockup with real people and a screen reader. I have only checked it with measurements and keyboard walk-throughs.
 - Add a sticky mobile call-to-action if testing shows people lose the buttons while scrolling.
 
 ## Run it locally
