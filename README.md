@@ -88,6 +88,15 @@ On mobile, the header's "Book a consultation" sat directly above an identical he
 
 Decision: hide the header buttons on mobile, keep them on desktop where the header is far from the hero. The header isn't sticky, so no always-visible button was lost. The page's section links are reachable on phones through the new "Menu" button (step 9).
 
+## A reference point: MIORA's live page
+
+To see how my concept sits next to the real thing, I ran the same checks on MIORA's public [Illinois location page](https://miora.lifetime.life/location/illinois.html) on December 2, 2026 (Chromium, at 1280, 390 and 320px wide). Where text sits on photography, I sampled the actual pixels behind it instead of trusting CSS colors.
+
+- **Structure is strong on both.** The live page has one `h1`, landmarks, a skip link, alt text on every image, and no unnamed controls. This is not a differentiator.
+- **Text on solid backgrounds passes on both.** The lowest ratio is 4.6:1 on the live page and 4.66:1 on mine.
+- **Over photography, two small labels measured about 3.8:1 to 3.9:1.** These are the header "Book a Consultation" link and the "Get Started $599" card label, against the 4.5:1 WCAG asks of small text. The live header link is also 32px tall. My concept uses no photography and keeps its buttons and header links at 48px or more. That was a design choice, and it is not a claim that the live page is poorly made.
+- **Limits:** one snapshot, one page, one browser. Contrast over photos changes with the image crop and overlay, and the live page may have changed since. I measured it; I did not test it with users.
+
 ## Another deliberate choice: no photography
 
 The page uses no stock photos. It stays minimal, loads fast, and the one ring graphic and the inline mockups (each labeled "sample data" or "design mockup") carry the visual story. A photo of a doctor or a blood draw would compete with them and work against the plain, honest tone.
